@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Invented value for local runs and tests. It protects nothing."
+regexes = ['''^local-only-secret-not-used-anywhere-else$''']
