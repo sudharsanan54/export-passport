@@ -1,0 +1,42 @@
+[project]
+name = "export-passport-api"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "boto3>=1.42",
+  "fastapi>=0.168",
+  "pydantic-settings>=2.14",
+  "pyjwt>=2.14",
+  "pymongo>=4.19",
+  "uvicorn>=0.50",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2", "moto[s3]>=5.2", "mypy>=2", "pytest>=9", "ruff>=0.16"]
+
+[tool.uv]
+package = false
+# New versions wait 7 days, in case a release is malicious or broken.
+exclude-newer = "7 days"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "E", "F", "I", "S", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["app"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["error::DeprecationWarning:app"]

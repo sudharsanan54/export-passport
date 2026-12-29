@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NUXT_TELEMETRY_DISABLED = "1"
+
+# The signed /api/* forwarding rule goes here once Render has given the API its real address.
+# docs/runbook.md has the exact lines. Don't guess the address: it could belong to someone else.

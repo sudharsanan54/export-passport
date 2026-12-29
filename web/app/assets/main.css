@@ -1,0 +1,204 @@
+:root {
+  --marine: #0c5b57;
+  --deep: #083f3d;
+  --oxide: #a33b1e;
+  --ochre: #c98a1b;
+  --yard: #d5deda;
+  --text: #14231f;
+  --mute: #47605a;
+  --paint: #f6faf7;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--yard);
+  color: var(--text);
+  font:
+    400 1.03rem/1.5 'Saira Variable',
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.stencil {
+  font-family: 'Big Shoulders Stencil Variable', Impact, sans-serif;
+  font-weight: 800;
+}
+
+.top {
+  background: var(--deep);
+  padding-inline: max(1.15rem, calc((100vw - 72rem) / 2 + 1.15rem));
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.2rem;
+  color: var(--paint);
+  font-size: 2rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.top :focus-visible {
+  outline-color: var(--paint);
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2.5rem 4.5rem;
+  align-items: start;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.15rem 5rem;
+}
+
+h1 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.home > div > p {
+  max-width: 60ch;
+  margin-top: 1.1rem;
+}
+
+.home > div > .lead {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.home > div > h2 {
+  margin-top: 2.4rem;
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.25rem;
+  border: 0;
+  background: var(--oxide);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.go:hover {
+  background: #7f2b13;
+}
+
+.status .go {
+  margin-top: 0.8rem;
+}
+
+.door {
+  position: relative;
+  margin-top: 0.8rem;
+  padding: 1.6rem 1.5rem 1.8rem;
+  background-color: var(--marine);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(0 0 0 / 17%) 0 2px,
+    transparent 2px 15px,
+    rgb(255 255 255 / 7%) 15px 17px,
+    transparent 17px 30px
+  );
+  box-shadow:
+    inset 0 0 0 7px var(--marine),
+    inset 0 0 0 9px rgb(0 0 0 / 28%);
+  color: var(--paint);
+}
+
+.door h3 {
+  font-size: 2.4rem;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.8rem 0 1rem;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.order svg {
+  width: 2.75rem;
+}
+
+.door dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.3rem;
+  font-size: 0.95rem;
+}
+
+.door dd {
+  font-size: 1.5rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.door .missing {
+  justify-self: start;
+  padding: 0.35rem 0.55rem;
+  border: 2px dashed rgb(246 250 247 / 80%);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.count {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 54rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 2rem;
+  }
+}
