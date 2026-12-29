@@ -8,6 +8,8 @@ const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url
 function signature() {
   const exp = Math.floor(Date.now() / 1000) + 60
   const body = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ iss: 'Netlify', netlify_id: 'local', exp })}`
+  // An invented value for tests, so it is fine in the code.
+  // nosemgrep: javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key
   return `${body}.${createHmac('sha256', SECRET).update(body).digest('base64url')}`
 }
 
