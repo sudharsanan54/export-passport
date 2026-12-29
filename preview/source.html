@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export Passport design preview</title>
+<style>
+/*FONT*/
+:root{color-scheme:light;--marine:#0C5B57;--deep:#083F3D;--oxide:#A33B1E;--ochre:#C98A1B;--yard:#D5DEDA;--plate:#EEF3F0;--text:#14231F;--mute:#47605A;--rule:#9FB3AC;--paint:#F6FAF7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--yard);color:var(--text);font:400 16.5px/1.5 "Saira Variable",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}h1,h2,h3,p,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.st{font-family:"Big Shoulders Stencil Variable","Big Shoulders Stencil",Impact,sans-serif;font-weight:800}
+.in{max-width:1200px;margin:0 auto;padding:0 28px}
+.top{background:var(--deep);color:var(--paint)}
+.top .in{display:flex;align-items:stretch;gap:32px;min-height:68px}
+.name{font-size:33px;line-height:1;align-self:center;white-space:nowrap}
+nav{margin-left:auto;display:flex}
+nav button{background:none;border:0;padding:0 18px;color:#C5D8D2;cursor:pointer;min-height:48px;font-weight:500}
+nav button[aria-current=page]{background:var(--yard);color:var(--text);font-weight:650}
+.note{background:var(--plate);font-size:14px;color:var(--mute);padding:7px 0}
+main.in{padding-top:48px;padding-bottom:90px}
+section[hidden]{display:none}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:.98;max-width:21ch;text-wrap:balance}
+.sub{margin-top:14px;max-width:64ch;color:var(--mute)}
+h2{font-size:30px;line-height:1.05}
+/* container doors */
+.yardrow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px;align-items:end}
+.door{position:relative;display:block;width:100%;text-align:left;border:0;padding:26px 24px 22px;color:var(--paint);min-height:452px;cursor:pointer;
+ background-color:var(--c);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.17) 0 2px,transparent 2px 15px,rgba(255,255,255,.07) 15px 17px,transparent 17px 30px);
+ box-shadow:inset 0 0 0 7px var(--c),inset 0 0 0 9px rgba(0,0,0,.28)}
+.door:before,.door:after{content:"";position:absolute;width:22px;height:13px;background:#24302D;bottom:0}.door:before{left:0}.door:after{right:0}
+button.door[aria-pressed=true]{outline:5px solid var(--text);outline-offset:5px}
+.door .to{font-size:39px;line-height:.92;text-transform:uppercase;display:block}
+.door .no{display:flex;justify-content:space-between;align-items:center;font-size:27px;margin:12px 0 16px;text-transform:uppercase}
+.mark{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;min-height:36px;font-size:15px}
+.mark b{font-size:24px;line-height:1;text-transform:uppercase;font-weight:800;letter-spacing:.01em}
+.mark.gap b{border:2px dashed rgba(246,250,247,.8);font:500 14.5px/1.2 "Saira Variable",sans-serif;text-transform:none;padding:6px 9px;letter-spacing:0;justify-self:start}
+.mark.fresh b{animation:paint .7s steps(9) both}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.count{margin-top:16px;font-weight:600}
+.up{width:44px;height:36px;fill:var(--paint)}
+.gaps{margin-top:54px}.gaps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--plate);padding:18px 22px;margin-top:8px}
+.gaps li p{color:var(--mute)}.gaps strong{font-weight:650;font-size:18px}
+.go{background:var(--oxide);color:#fff;border:0;padding:11px 20px;min-height:46px;cursor:pointer;font-weight:600}.go:hover{background:#7F2B13}
+.go.alt{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}.go.alt:hover{background:var(--text);color:#fff}
+/* trace */
+.bars{margin-top:36px;background:var(--plate);padding:26px 28px 22px}
+.bar{display:grid;grid-template-columns:220px minmax(0,1fr) 130px;gap:18px;align-items:center;margin:14px 0;position:relative}
+.bar .track{display:flex;gap:2px;height:30px}.bar .track button{border:0;padding:0;cursor:pointer;min-width:6px}
+.bar .track button:last-child{border-radius:0 4px 4px 0}.bar .val{font-weight:650;text-align:right}
+.lg{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}.lg i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+.tr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;margin-top:44px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;gap:4px 16px;background:none;border:0;border-left:6px solid var(--rule);padding:14px 16px;margin-top:8px;cursor:pointer}
+.step[aria-pressed=true]{background:var(--plate);border-color:var(--oxide)}
+.step b{font-weight:650}.step span:last-child{grid-column:1/-1;color:var(--mute)}
+.src{background:var(--plate);padding:26px;align-self:start}.src dl{display:grid;grid-template-columns:118px 1fr;gap:9px 16px;margin-top:16px}.src dt,.pk dt{color:var(--mute)}.src dd,.pk dd{font-weight:500;overflow-wrap:anywhere}
+.flag{display:inline-block;background:var(--oxide);color:#fff;font-weight:600;padding:2px 10px;font-size:15px}.flag.ok{background:var(--marine)}
+/* form */
+.fm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:64px;margin-top:36px}
+.fm form{display:grid;gap:22px;align-content:start}label{display:grid;gap:5px;font-weight:600}label small{font-weight:400;color:var(--mute);font-size:15px}
+input.t{border:0;border-bottom:3px solid var(--marine);background:#fff;padding:11px 13px;min-height:50px;width:100%}
+input[aria-invalid=true]{border-color:var(--oxide);background:#FBEAE4}.er{color:#8A2D13;font-weight:500;font-size:15px}
+.why{background:var(--marine);color:var(--paint);padding:28px;align-self:start}.why p+p{margin-top:12px}.why h2{margin-bottom:14px}
+/* pack */
+.pk{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:56px;align-items:start}
+.pk .door{cursor:default;min-height:540px}
+.qr{background:#fff;padding:9px;width:128px;margin-top:20px}.qr svg{display:block;width:100%}
+.vers{display:flex;margin:22px 0;flex-wrap:wrap}.vers button{background:var(--plate);border:0;padding:10px 18px;min-height:46px;cursor:pointer}.vers button[aria-pressed=true]{background:var(--text);color:#fff;font-weight:600}
+.old{background:#F3D9CF;padding:12px 16px;margin-bottom:18px;font-weight:500}
+.pk dl{display:grid;grid-template-columns:200px 1fr;gap:11px 20px}
+.docs{margin-top:32px}.docs li{padding:12px 0;border-top:2px solid var(--rule);display:flex;justify-content:space-between;gap:16px}.docs span{color:var(--mute)}
+.verify{margin-top:34px;background:var(--plate);padding:24px 26px}.verify code{display:block;font:500 14px/1.5 "Saira Variable",sans-serif;overflow-wrap:anywhere;margin:10px 0;color:var(--mute)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.res{margin-top:14px;font-weight:600}
+@media(max-width:860px){
+ .in{padding:0 18px}main.in{padding-top:30px;padding-bottom:120px}.top .in{min-height:58px}.name{font-size:29px}
+ nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--deep);margin:0}nav button{flex:1;padding:8px 4px;font-size:14px;line-height:1.2;min-height:58px}
+ .yardrow{grid-template-columns:repeat(3,min(82vw,330px));overflow-x:auto;margin:26px -18px 0;padding:12px 18px;scroll-snap-type:x proximity}.door{scroll-snap-align:center}
+ .gaps li{grid-template-columns:1fr}.gaps .go{justify-self:start}.tr,.fm,.pk{grid-template-columns:minmax(0,1fr);gap:32px}
+ .bars{padding:20px 16px}.bar{grid-template-columns:1fr auto;gap:5px}.bar .track{grid-column:1/-1;grid-row:2}.pk dl,.src dl{grid-template-columns:1fr;gap:0}.pk dd,.src dd{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="top"><div class="in"><div class="name st">Export Passport</div><nav aria-label="Main"><button data-go="ship">Shipments</button><button data-go="trace">Carbon trace</button><button data-go="form">Supplier form</button><button data-go="pack">Buyer pack</button></nav></div></header>
+<div class="note"><div class="in">Design preview. Companies, factors and default values are invented. Nothing is saved.</div></div>
+<main class="in">
+<section id="ship"><h1 class="st" id="sh"></h1><p class="sub">Each container door carries the marks its buyer needs. A mark is painted once its evidence is in. Dashed boxes are still missing.</p><div class="yardrow" id="yard"></div><div class="gaps" id="gaps"></div></section>
+<section id="trace" hidden><h1 class="st" id="th"></h1><p class="sub" id="tsub"></p>
+ <div class="bars"><div class="lg"><span><i style="background:#00806A"></i>Steel you bought</span><span><i style="background:#C06A10"></i>Fuel in your factory</span></div><div id="bars"></div></div>
+ <div class="tr"><div><h2 class="st">How the number is made</h2><div id="steps"></div></div><div class="src" id="src" aria-live="polite"></div></div></section>
+<section id="form" hidden><h1 class="st">Tell Tamarind Fasteners about your wire rod</h1><p class="sub">You are seeing what a supplier sees: Karuvel Steel Rolling. They open a private link, need no account, and answer only for their own material.</p>
+ <div class="fm"><form id="f" novalidate>
+ <label>Heat number on the mill certificate<input class="t" id="f-h" value="KS-26-4471"></label>
+ <label>Tonnes supplied for order EP-118<input class="t" id="f-t" inputmode="decimal" value="19.136"></label>
+ <label>Emissions per tonne of wire rod, in tonnes of CO2e<small>From your site's own calculation. Usually between 0.3 and 8.</small><input class="t" id="f-e" inputmode="decimal" value="2.10"></label>
+ <label>Verification report number<small>Leave empty if an accredited verifier has not checked your figure yet.</small><input class="t" id="f-v" placeholder="For example VR-2026-0381"></label>
+ <p class="er" id="f-er" role="alert"></p><button class="go" style="justify-self:start">Send to Tamarind Fasteners</button><p class="res" id="f-ok" role="status"></p></form>
+ <aside class="why"><h2 class="st">What your answer changes</h2><p>Without a verified figure, the buyer has to use an official default. For this order that is 5.16 tonnes per tonne of rod.</p><p>Your own figure is 2.10. Once verified, the bolts carry less than half the emissions on paper.</p><p>Tamarind sees this form and its evidence. Their buyer sees the verified figure and report number, not your price or customers.</p></aside></div></section>
+<section id="pack" hidden><div class="pk"><div id="pdoor"></div><div><h1 class="st" style="font-size:clamp(36px,4.4vw,56px)">Hex bolts for Halvorsen Bouw</h1><p class="sub">Shared by Tamarind Fasteners. This link works until 30 June 2027 and needs no account.</p><div class="vers" id="vers"></div><div id="pbody"></div></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),n2=v=>v.toFixed(2),ROD=1.04,OWN=.21,DEF=4.3*1.2,ACT=2.1;
+let sup=null,sel=0,fresh=false,step='rod',ver=2,tamper=false;
+const rod=()=>sup&&sup.v?sup.e:DEF, per=()=>ROD*rod()+OWN;
+const S=[{id:'EP-118',to:['Halvorsen Bouw','Rotterdam'],c:'#0C5B57',cases:'1-46',t:18.4,cn:'7318 15',sail:'Sails 7 January',m:()=>[['Goods code','7318 15'],['Net weight','18.4 t'],['Made at','Coimbatore 2'],['Own fuel','0.21 t/t'],['Steel data',sup&&sup.v?n2(sup.e)+' t/t':null,'Waiting for Karuvel'],['Verified',null,'Visit on 4 January'],['Origin paper',null,'Not uploaded']]},
+{id:'EP-121',to:['Lindqvist Lager','Hamburg'],c:'#A33B1E',cases:'1-20',t:12,sail:'Sails 21 January',m:()=>[['Goods code','7326 90'],['Net weight','12.0 t'],['Made at','Coimbatore 1'],['Own fuel',null,'Meter reading due'],['Steel data',null,'Request not sent'],['Verified',null,'Not booked'],['Origin paper',null,'Not uploaded']]},
+{id:'EP-109',to:['Halvorsen Bouw','Rotterdam'],c:'#3F5560',cases:'1-56',t:22.5,sail:'Arrived 2 December',m:()=>[['Goods code','7318 15'],['Net weight','22.5 t'],['Made at','Coimbatore 2'],['Own fuel','0.21 t/t'],['Steel data','2.10 t/t'],['Verified','VR-0367'],['Origin paper','CO 88120']]}];
+const UP='<svg class="up" viewBox="0 0 44 36" role="img" aria-label="This way up"><path d="M11 0 20 12H14V28H8V12H2ZM33 0 42 12H36V28H30V12H24ZM2 31H42V35H2Z"/></svg>';
+function door(s,tag,attr,extra=''){const m=s.m(),d=m.filter(x=>x[1]).length;return `<${tag} class="door" style="--c:${s.c}" ${attr}><span class="to st">${s.to.join('<br>')}</span><span class="no st"><span>${s.id}<br>C/No ${s.cases}</span>${UP}</span>${m.map(x=>`<span class="mark ${x[1]?'':'gap'} ${fresh&&s.id==='EP-118'&&x[0]==='Steel data'?'fresh':''}"><span>${x[0]}</span><b class="${x[1]?'st':''}">${x[1]||x[2]}</b></span>`).join('')}<span class="count" style="display:block">${s.sail}. ${d===7?'All 7 marks painted.':d+' of 7 marks painted.'}</span>${extra}</${tag}>`}
+const WHY={'Steel data':['Get steel data from Karuvel Steel Rolling','Asked on 18 December, reminded on 26 December. Without it, the official default is used.','Open their form','form'],'Verified':['Verifier visit at Coimbatore 2','Booked for 4 January. Until the report arrives, a published pack says it is missing.','See the figures','trace'],'Origin paper':['Upload the certificate of origin','Your chamber of commerce issues this. PDF, up to 10 MB.',''],'Own fuel':['Enter the December gas reading','Meter G-14 at Coimbatore 1.','']};
+function ship(){const o=S[0].m().filter(x=>!x[1]).length;$('#sh').textContent=`EP-118 sails in 9 days with ${['no','one','two','three'][o]} mark${o===1?'':'s'} missing`;
+ $('#yard').innerHTML=S.map((s,i)=>door(s,'button',`data-door="${i}" aria-pressed="${i===sel}"`)).join('');fresh=false;
+ const s=S[sel],g=s.m().filter(x=>!x[1]);$('#gaps').innerHTML=`<h2 class="st">${g.length?'Still missing from '+s.id:s.id+' is complete'}</h2><ul>`+(g.length?g.map(x=>{let w=WHY[x[0]];if(s.id==='EP-121'&&x[0]==='Steel data')w=['Send the steel data request','Pick the supplier and we send them a short form.',''];if(s.id==='EP-121'&&x[0]==='Verified')w=['Book a verifier','No visit is booked for Coimbatore 1.',''];return `<li><div><strong>${w[0]}</strong><p>${w[1]}</p></div>${w[2]?`<button class="go" data-go="${w[3]}">${w[2]}</button>`:''}</li>`}).join(''):`<li><div><strong>Version 2 is with Halvorsen Bouw</strong><p>Opened 6 times, last on 21 December.</p></div><button class="go" data-go="pack">See what they see</button></li>`)+'</ul>'}
+function trace(){const v=sup&&sup.v;$('#th').textContent=`${n2(per())} tonnes of CO2e for each tonne of bolts`;
+ $('#tsub').textContent=`EP-118 weighs 18.4 tonnes, so the order carries ${(per()*18.4).toFixed(1)} tonnes. `+(v?'Karuvel’s steel data is verified. Your own fuel figure still needs the visit on 4 January.':sup?'Karuvel sent a figure, but it is not verified, so the default is still used.':'Most of it is an official default, because the steel supplier has not answered.');
+ const mx=ROD*DEF+OWN,row=(l,r)=>`<div class="bar"><span>${l}</span><span class="track"><button data-step="rod" aria-label="Steel ${n2(ROD*r)}" title="Steel you bought: ${n2(ROD*r)}" style="background:#00806A;width:${ROD*r/mx*100}%"></button><button data-step="fuel" aria-label="Fuel ${n2(OWN)}" title="Fuel in your factory: ${n2(OWN)}" style="background:#C06A10;width:${OWN/mx*100}%"></button></span><span class="val">${n2(ROD*r+OWN)} per tonne</span></div>`;
+ const e=sup?sup.e:ACT;$('#bars').innerHTML=row('With the official default',DEF)+row(v?'With verified supplier data':'If Karuvel’s data is verified',e);
+ const T={rod:['Steel you bought',n2(ROD*rod()),`1.04 tonnes of rod per tonne of bolts, times ${n2(rod())}`],fuel:['Fuel in your factory',n2(OWN),'1,932 cubic metres of gas, times 0.002, over 18.4 tonnes'],power:['Electricity, for information','0.35','Shown because buyers ask. Not added to the total for steel goods.']};
+ $('#steps').innerHTML=Object.entries(T).map(([k,x])=>`<button class="step" data-step="${k}" aria-pressed="${k===step}"><b>${x[0]}</b><b>${x[1]}</b><span>${x[2]}</span></button>`).join('');
+ const Q={rod:v?['ok','Verified supplier data',[['Supplier','Karuvel Steel Rolling'],['Heat number',sup.h],['Report',sup.v],['Received','29 December 2026']]]:['','Official default',[['Base value','4.30 tonnes per tonne'],['Mark-up','20% for goods imported in 2027'],['Table','Sample table, version 1'],['Replace with','Verified data from Karuvel']]],fuel:['ok','Your own meter',[['Meter','G-14, Coimbatore 2'],['Period','1 to 14 December 2026'],['Evidence','Gas bill, page 2'],['Entered by','Compliance officer, 16 December']]],power:['ok','Your own meter',[['Meter','E-03, Coimbatore 2'],['Evidence','Electricity bill, page 1'],['Use','Information only']]]}[step];
+ $('#src').innerHTML=`<h2 class="st">Where ${T[step][1]} comes from</h2><p style="margin-top:12px"><span class="flag ${Q[0]}">${Q[1]}</span></p><dl>${Q[2].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={1:{pack:'EP-109',version:1,published:'2026-11-20',goods:'Hex bolts, CN 7318 15',net_tonnes:22.5,steel_per_tonne:4.73,steel_source:'official default',co2e_per_tonne:5.13,co2e_total:115.4,report:'none',previous:null},
+2:{pack:'EP-109',version:2,published:'2026-12-08',goods:'Hex bolts, CN 7318 15',net_tonnes:22.5,steel_per_tonne:2.1,steel_source:'verified supplier data',co2e_per_tonne:2.39,co2e_total:53.9,report:'VR-0367',previous:'/*H1*/'}};
+const SEAL={1:'/*H1*/',2:'/*H2*/'};
+function pack(){const p=P[ver];$('#pdoor').innerHTML=door(ver===2?S[2]:{...S[2],m:()=>S[2].m().map(x=>x[0]==='Steel data'?['Steel data','Default']:x[0]==='Verified'?['Verified',null,'Not in version 1']:x)},'div','',`<span class="qr" style="display:block">/*QR*/</span>`);
+ $('#vers').innerHTML=[2,1].map(v=>`<button data-ver="${v}" aria-pressed="${v===ver}">Version ${v}${v===2?', current':', replaced'}</button>`).join('');
+ $('#pbody').innerHTML=(ver===1?'<p class="old">Version 2 replaced this on 8 December 2026. Use version 2 for your records.</p>':'')+`<dl><dt>Emissions per tonne</dt><dd>${n2(p.co2e_per_tonne)} tonnes of CO2e</dd><dt>Whole shipment</dt><dd>${p.co2e_total} tonnes of CO2e, for ${p.net_tonnes} tonnes of bolts</dd><dt>Steel figure</dt><dd>${n2(p.steel_per_tonne)}, ${p.steel_source}</dd><dt>Verification report</dt><dd>${p.report==='none'?'None in this version':p.report}</dd><dt>Made at</dt><dd>Coimbatore 2, India</dd><dt>Carbon price already paid</dt><dd>None declared</dd></dl>
+ <ul class="docs"><li><b>Commercial invoice</b><span>PDF, 2 pages</span></li><li><b>Packing list</b><span>PDF, 1 page</span></li><li><b>Mill certificate</b><span>PDF, 3 pages</span></li>${ver===2?'<li><b>Verification report</b><span>PDF, 14 pages</span></li>':''}</ul>
+ <div class="verify"><h2 class="st">Has anything been changed?</h2><p style="margin-top:8px">Your browser can work out this pack’s fingerprint and compare it with the one sealed on ${ver===2?'8 December':'20 November'}.</p><code>${SEAL[ver]}</code><label style="display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px"><input type="checkbox" id="tam" style="width:22px;height:22px;flex:none" ${tamper?'checked':''}>For this demo, secretly change the weight to 21.5 tonnes</label><div class="acts"><button class="go" id="chk">Check this pack</button></div><p class="res" id="cres" role="status"></p></div>`}
+async function check(){const p={...P[ver]};if(tamper)p.net_tonnes=21.5;const r=$('#cres');try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(p)));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');r.innerHTML=h===SEAL[ver]?'<span class="flag ok">Unchanged</span> The fingerprints match.':'<span class="flag">Changed</span> The fingerprints differ. Ask Tamarind Fasteners for a new link.'}catch(e){r.textContent='This browser cannot run the check here. Open the file directly in a current browser.'}}
+function go(v){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({ship,trace,form(){},pack})[v]();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.go)go(d.go);else if(d.door){const x=$('#yard').scrollLeft;sel=+d.door;ship();$('#yard').scrollLeft=x;$(`[data-door="${sel}"]`).focus({preventScroll:true})}else if(d.step){step=d.step;trace();$(`.step[data-step=${step}]`).focus({preventScroll:true})}else if(d.ver){ver=+d.ver;pack()}else if(b.id==='chk')check()});
+document.addEventListener('change',e=>{if(e.target.id==='tam'){tamper=e.target.checked;$('#cres').textContent=''}});
+$('#f').onsubmit=e=>{e.preventDefault();const v=s=>$(s).value.trim(),t=+v('#f-t'),em=+v('#f-e');document.querySelectorAll('#f input').forEach(i=>i.removeAttribute('aria-invalid'));$('#f-ok').textContent='';
+ const bad=!v('#f-h')?['#f-h','Enter the heat number.']:!(t>0)?['#f-t','Enter the tonnes supplied, above zero.']:t<19.136-.0005?['#f-t','Order EP-118 used 19.136 tonnes of your rod. Enter at least that, or ask Tamarind to correct the order.']:!(em>=.3&&em<=8)?['#f-e','Enter a figure between 0.3 and 8 tonnes of CO2e per tonne.']:v('#f-v')&&v('#f-v').length<5?['#f-v','That report number looks too short. Check it, or leave it empty.']:null;
+ $('#f-er').textContent=bad?bad[1]:'';if(bad){$(bad[0]).setAttribute('aria-invalid','true');$(bad[0]).focus();return}
+ sup={h:v('#f-h'),e:em,v:v('#f-v')};sel=0;if(sup.v){fresh=true;go('ship')}else $('#f-ok').textContent='Sent. The default stays in use until you add a verification report number.'};
+go('ship');
+</script></body></html>
