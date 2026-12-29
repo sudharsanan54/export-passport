@@ -1,0 +1,11 @@
+# New versions wait 7 days, in case a release is malicious or broken.
+# Slice 1 adds npm, Python and Docker.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
