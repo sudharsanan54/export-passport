@@ -34,7 +34,7 @@ Open http://localhost:4173. The last command stands in for Netlify, which joins 
 
 ```text
 Browser -> Netlify (Nuxt) -> /api forwarded -> Render (FastAPI) -> MongoDB Atlas
-                          -> /p buyer packs  -> Cloudflare R2
+                          -> /p buyer packs  -> Neon Object Storage
 ```
 
 | Folder | What it holds |

@@ -19,4 +19,5 @@ The threat list and planned protections are in [section 8 of the design](docs/de
 - A copied Netlify signature works until it expires, and does not cover the request's content. Sign-in protects each action from slice 2.
 - Render's free plan has no fixed address, so the database must accept connections from anywhere. Its passwords are the protection.
 - If Netlify does not pass on the visitor's address, the rate limit treats everyone as one visitor. To check on the live site.
+- File storage has no dependable lock, and a storage key opens its whole Neon project. Section 7 of the design explains how changes to a published pack are detected and undone.
 - There are no accounts yet. Protection against forged requests arrives with them in slice 2.

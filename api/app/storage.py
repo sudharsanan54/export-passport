@@ -1,4 +1,4 @@
-"""Cloudflare R2, through its S3-compatible address."""
+"""Neon Object Storage, through its S3-compatible address."""
 
 import time
 from typing import Any, Literal
@@ -15,18 +15,25 @@ CHECK_EVERY_SECONDS = 600
 
 class Storage:
     def __init__(self, settings: Settings) -> None:
-        self.bucket = settings.r2_bucket
+        self.bucket = settings.storage_bucket
         self.client: Any = None
         self.checked: tuple[float, State] | None = None
-        secret = settings.r2_secret_access_key
-        if self.bucket and settings.r2_endpoint and settings.r2_access_key_id and secret:
+        secret = settings.aws_secret_access_key
+        if self.bucket and settings.aws_endpoint_url_s3 and settings.aws_access_key_id and secret:
             self.client = boto3.client(
                 "s3",
-                endpoint_url=settings.r2_endpoint,
-                region_name="auto",
-                aws_access_key_id=settings.r2_access_key_id,
+                endpoint_url=settings.aws_endpoint_url_s3,
+                region_name=settings.aws_region,
+                aws_access_key_id=settings.aws_access_key_id,
                 aws_secret_access_key=secret.get_secret_value(),
-                config=Config(connect_timeout=3, read_timeout=5, retries={"max_attempts": 1}),
+                config=Config(
+                    # Neon accepts only these two; the library's defaults differ
+                    signature_version="s3v4",
+                    s3={"addressing_style": "path"},
+                    connect_timeout=3,
+                    read_timeout=5,
+                    retries={"max_attempts": 1},
+                ),
             )
 
     def state(self) -> State:
