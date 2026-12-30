@@ -135,7 +135,7 @@ Netlify: Nuxt 4.7 (public pages pre-built)
   |
 Render (Docker): FastAPI 0.170, Pydantic 2, Beanie 2.4
   |-- MongoDB Atlas free cluster: data
-  |-- Cloudflare R2: evidence files and sealed packs
+  |-- Neon Object Storage: evidence files and sealed packs
   |-- Sentry, Resend
   '-- signed messages: Dues, TrustDesk
 ```
@@ -152,27 +152,27 @@ Beanie 2 uses PyMongo's own async client (4.20), so the older Motor library is n
 
 ### Where files live
 
-MongoDB's free 512 MB holds data only. Files go to **Cloudflare R2**, whose free plan lists 10 GB.
+MongoDB's free 512 MB holds data only. Files go to **Neon Object Storage**, whose free plan includes 5 GB of files and 5 GB of downloads a month for each project, with no card. Cloudflare R2 was the first choice, but it asks for a card: see [decision 6](decisions/006-neon-for-files.md).
 
 - The API issues a five-minute upload ticket, and the browser sends the file straight to storage. Nothing large passes through Netlify or Render
 - PDF, JPG or PNG, up to 10 MB each and 200 MB per company. The API checks the real file type and fingerprint before accepting it
 - Files are private and opened through short-lived links
-- The owner must switch R2 on once. If it asks for a card, the fallback is Netlify Blobs with a 4 MB limit
+- A storage key opens everything in its Neon project. Sealed packs and share records therefore get a second Neon project, so the site's read-only key can never open raw evidence
 
 ### How a published pack stays unchangeable
 
 1. Publishing copies every figure, source and file fingerprint into one snapshot in a fixed format
 2. The snapshot gets a SHA-256 fingerprint, includes the previous version's fingerprint, and is signed with a private key held only by the API
-3. It is saved to storage under a name that contains the fingerprint, with a retention lock so it cannot be replaced
+3. It is saved to storage under a name that contains the fingerprint. The same snapshot is kept in MongoDB, so a lost or changed file can be put back
 4. The API's database account can add packs but has no permission to change or delete them
 5. The buyer's browser recalculates the fingerprint and checks the signature. The preview shows the fingerprint part, including a tampered example
 
-**Expiry and revocation** live outside the snapshot, in a separate share record. MongoDB holds the main record, and the API writes a small copy (pack, expiry, revoked or not) to R2 so packs open while the API sleeps.
+**Expiry and revocation** live outside the snapshot, in a separate share record. MongoDB holds the main record, and the API writes a small copy (pack, expiry, revoked or not) to file storage so packs open while the API sleeps.
 
 - The copy is named after a hash of the link, never the link itself
 - The site reads it on every visit without caching, using a key that can only read. If it cannot be read, the pack stays closed
 - Revoking is reported as done only after both records are updated; a failed write is retried and shown to the exporter
-- The retention lock covers sealed packs only, never share records
+- Storage does not lock files. Someone with the API's storage key could remove or replace one. The buyer's browser would show the change, and MongoDB holds the original
 - Revoking stops future access; it cannot recall a file already downloaded
 
 ### Main collections
@@ -211,7 +211,7 @@ Each message is signed, expires, and is saved before sending. The project works 
 | Guessed or leaked pack links | Long random links, expiry, revoke, rate limits, kept out of search engines |
 | Guessed or leaked supplier links | Long random links stored only as a hash, one request each, 30-day expiry, rate limits, no address passed to other sites, and the exporter accepts every answer |
 | Harmful uploads | Type and size checks, random names, always downloaded, never run or displayed on our address |
-| Changed figures after publishing | Section 7: fingerprint, signature, lock, no edit permission |
+| Changed figures after publishing | Section 7: fingerprint, signature, and an original in MongoDB that the API cannot edit |
 | False claims of verification | Report required, source type always shown, "recorded, not certified" wording |
 | Injected database queries | Typed input only; objects from users never become query operators |
 | Forged requests | Same-site cookies, anti-forgery token, Google sign-in with state and one-time code checks |
@@ -260,6 +260,6 @@ Account deletion removes personal data after 30 days. Published packs contain co
 3. Unverified supplier data never replaces the default, until an expert confirms the rule
 4. Buyers need no account, and links last six months unless revoked
 5. Packs may be published with gaps, as long as each gap is shown
-6. Cloudflare R2 for files, which adds a third host. Stop if it asks for a card
+6. Neon Object Storage for files, which adds a third host. Chosen on 30 December 2026, because Cloudflare R2 asked for a card
 7. Suppliers answer through a private link, without Google sign-in
 8. A public repository

@@ -18,7 +18,8 @@ services:
       - { key: NETLIFY_SITE_ID, sync: false }
       - { key: DATABASE_URL, sync: false }
       - { key: DATABASE_OWNER_URL, sync: false }
-      - { key: R2_ENDPOINT, sync: false }
-      - { key: R2_BUCKET, sync: false }
-      - { key: R2_ACCESS_KEY_ID, sync: false }
-      - { key: R2_SECRET_ACCESS_KEY, sync: false }
+      - { key: STORAGE_BUCKET, value: evidence }
+      - { key: AWS_REGION, value: ap-southeast-1 }
+      - { key: AWS_ENDPOINT_URL_S3, sync: false }
+      - { key: AWS_ACCESS_KEY_ID, sync: false }
+      - { key: AWS_SECRET_ACCESS_KEY, sync: false }

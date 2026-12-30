@@ -37,8 +37,7 @@
 
 ### 4. File storage
 - [x] The API writes, reads and removes a small test file, tested against a stand-in
-- [ ] The same on a real private R2 bucket
-- [ ] A locked test file cannot be replaced or removed before its lock ends (use a short lock)
+- [ ] The same on the real private Neon bucket
 - Moved to slice 7, where the site first needs a key: prove that it can read but not write
 
 ### 5. Web shell
@@ -66,8 +65,8 @@ If forwarding, cookies or signatures fail on the live site, use the design's fal
 
 | Before | Action |
 | --- | --- |
-| Task 3 on Atlas | Enable AI client access |
-| Task 4 on Cloudflare | Enable R2. Stop if it asks for a card |
+| Task 3 on Atlas | Enable AI client access (done), then create the free cluster, role and users |
+| Task 4 on Neon | Copy the storage key into Render |
 | Task 8 | Give Render and Netlify access to this repository only, and enter secrets in their settings pages |
 | Task 8 | Allow this workspace to reach the new site addresses, for testing |
 

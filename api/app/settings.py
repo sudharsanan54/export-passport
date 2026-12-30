@@ -12,10 +12,12 @@ class Settings(BaseSettings):
     netlify_site_id: str | None = None
     database_url: SecretStr | None = None
     database_name: str = "export_passport"
-    r2_endpoint: str | None = None
-    r2_bucket: str | None = None
-    r2_access_key_id: str | None = None
-    r2_secret_access_key: SecretStr | None = None
+    storage_bucket: str | None = None
+    # The names Neon shows on its Connect page, so they can be copied as they are
+    aws_endpoint_url_s3: str | None = None
+    aws_region: str | None = None
+    aws_access_key_id: str | None = None
+    aws_secret_access_key: SecretStr | None = None
     requests_per_minute: int = 120
 
     @model_validator(mode="after")
