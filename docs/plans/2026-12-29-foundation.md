@@ -24,33 +24,35 @@
 
 ### 1. API skeleton
 - `api/`: FastAPI, `uv` lock file, Dockerfile, local MongoDB in Docker
-- [ ] Tests first: health without a database, Problem Details 404, security headers, request size limit, rate limit
+- [x] Tests: health without a database, Problem Details 404, security headers, request size limit, rate limit
 
 ### 2. Netlify signature
 - The API accepts only requests signed by Netlify's forwarding, using a shared secret held by both hosts
-- [ ] Tests: valid, missing, wrong, expired and wrong-site signatures
+- [x] Tests: valid, missing, wrong, expired and wrong-site signatures
 
 ### 3. Database
 - One user prepares collections and rules at release. The API's user has fewer rights and cannot change or delete packs
-- [ ] Tests on a real MongoDB: the API user can add a pack but cannot change or delete it; status is 503 when the database is gone
-- [ ] Confirm the free Atlas plan supports the custom role this needs. **Unproven**
+- [x] Tests on a real MongoDB: the API user can add a pack but cannot change or delete it; status is 503 when the database is gone
+- [ ] Create the same role on the free Atlas plan and try it. MongoDB says custom roles work there, with a smaller set of actions
 
 ### 4. File storage
-- [ ] The API writes, reads and removes a small test file in a private R2 bucket
+- [x] The API writes, reads and removes a small test file, tested against a stand-in
+- [ ] The same on a real private R2 bucket
 - [ ] A locked test file cannot be replaced or removed before its lock ends (use a short lock)
-- [ ] The site's read-only key cannot write
+- Moved to slice 7, where the site first needs a key: prove that it can read but not write
 
 ### 5. Web shell
-- `web/`: Nuxt, home page and "page not found" built ahead of time, container door styling, server status
-- [ ] Tests: status shows checking, waking, ready and unavailable
-- [ ] Security headers appear on built pages, server-made pages and forwarded API answers. Netlify's own header settings cover only the first
+- `web/`: Nuxt, home page built ahead of time, "page not found" made by the server, container door styling, server status
+- [x] Tests: status shows checking, waking, ready and unavailable
+- [x] Security headers appear on built pages, server-made pages and forwarded API answers, locally. Repeat on the live site. Netlify's own header settings cover only the first
 
 ### 6. Cookie proof
 - `POST` and `GET /api/v1/session-check`, removed when real sign-in arrives in slice 2
-- [ ] The cookie survives the round trip through Netlify, a return visit from another site, and an API restart
+- [x] The cookie survives a round trip through the local stand-in for Netlify, a return visit from another site, and an API restart
+- [ ] The same through the real Netlify
 
 ### 7. Checks
-- [ ] Format, types, tests, build, vulnerable packages and a browser journey on desktop and phone, including accessibility
+- [x] Format, types, tests, build, vulnerable packages and a browser journey on desktop and phone, including accessibility
 
 ### 8. Hosting
 - [ ] Render first. Read the address it really gives, then forward to it

@@ -1,0 +1,28 @@
+# The API as the host runs it, with a local database. Nothing here is secret.
+services:
+  mongo:
+    image: mongo:8.0
+    environment: { MONGO_INITDB_ROOT_USERNAME: owner, MONGO_INITDB_ROOT_PASSWORD: owner }
+    healthcheck:
+      test: mongosh --quiet -u owner -p owner --eval 'db.runCommand("ping").ok'
+      interval: 2s
+      retries: 30
+  user:
+    build: .
+    command: python -m app.local_user
+    environment: { DATABASE_OWNER_URL: 'mongodb://owner:owner@mongo/?authSource=admin' }
+    depends_on: { mongo: { condition: service_healthy } }
+  api:
+    build: .
+    ports: ['127.0.0.1:8080:8080']
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://localhost:8080/healthz')"
+      interval: 2s
+      retries: 30
+    environment:
+      ENVIRONMENT: production
+      NETLIFY_SIGNING_SECRET: local-only-secret-not-used-anywhere-else
+      NETLIFY_SITE_ID: local
+      DATABASE_OWNER_URL: mongodb://owner:owner@mongo/?authSource=admin
+      DATABASE_URL: mongodb://api:local-only@mongo/?authSource=export_passport
+    depends_on: { user: { condition: service_completed_successfully } }

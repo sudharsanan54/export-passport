@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: export-passport-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: release
+    autoDeployTrigger: checksPass
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    buildFilter:
+      paths: [api/**, render.yaml]
+    healthCheckPath: /healthz
+    envVars: # `sync: false` means the owner types the value on Render. See .env.example.
+      - { key: ENVIRONMENT, value: production }
+      - { key: NETLIFY_SIGNING_SECRET, sync: false }
+      - { key: NETLIFY_SITE_ID, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: DATABASE_OWNER_URL, sync: false }
+      - { key: R2_ENDPOINT, sync: false }
+      - { key: R2_BUCKET, sync: false }
+      - { key: R2_ACCESS_KEY_ID, sync: false }
+      - { key: R2_SECRET_ACCESS_KEY, sync: false }
