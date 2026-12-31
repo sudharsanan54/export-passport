@@ -1,14 +1,15 @@
 # Runbook
 
-Nothing is deployed yet. The steps below are written from the hosts' documentation and are **not proven** until the first release. Correct them as you go.
+The API is live and the site is not. Steps 1 to 4 below worked on 31 December 2026. The rest are written from the hosts' documentation and are **not proven** yet.
 
 ## What exists
 
-| Service | State on 30 December 2026 |
+| Service | State on 31 December 2026 |
 | --- | --- |
 | Neon project `export-passport`, Singapore | Created, with a private `evidence` bucket |
-| MongoDB Atlas | AI client access is on, read-only. No cluster yet |
-| Render, Netlify | Nothing yet |
+| MongoDB Atlas project and free cluster `export-passport`, Mumbai | Running. Users `api` and `owner` |
+| Render `export-passport-api`, Singapore | Live at https://export-passport-api.onrender.com |
+| Netlify project `export-passport` | Empty. Not connected to the repository yet |
 
 ## Secrets
 
@@ -21,17 +22,7 @@ Enter them only in the host's own settings page. Never put them in chat, in this
 3. **Netlify:** create the project from this repository with `release` as its production branch. Copy its Project ID.
 4. **Render:** create a Blueprint from this repository. Enter the values it asks for. Use a new random value of at least 32 characters for `NETLIFY_SIGNING_SECRET`.
 5. **Netlify:** add the same value as `API_SIGNING_SECRET`, marked as secret.
-6. Read the API's real address on Render. Open its `/healthz`. Then add this to `netlify.toml` and release:
-
-   ```toml
-   [[redirects]]
-     from = "/api/*"
-     to = "https://THE-REAL-ADDRESS/api/:splat"
-     status = 200
-     force = true
-     signed = "API_SIGNING_SECRET"
-   ```
-
+6. Read the API's real address on Render. If it differs from the one in `netlify.toml`, correct it there before releasing.
 7. Run the browser journey against the live site: in `web/`, `SITE_URL=https://the-address npm run e2e -- --trace off`. Run it once after the API has been quiet for 15 minutes.
 
 ## Deploy
